@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>FLOV Connect | Login</title>
+    <style>
+        body { background-color: #121212; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-box { background: #1e1e1e; padding: 40px; border-radius: 12px; border: 1px solid #617d85; text-align: center; width: 300px; }
+        h2 { color: #617d85; margin-bottom: 25px; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #617d85; border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 6px; }
+        button:hover { background: #4f666d; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>FLOV LOGIN</h2>
+        <input type="text" id="userID" placeholder="ID (Email)">
+        <input type="password" id="userCode" placeholder="Access CODE">
+        <button onclick="login()">ENTER</button>
+    </div>
+
+    <script>
+        function login() {
+            const id = document.getElementById('userID').value;
+            const code = document.getElementById('userCode').value;
+
+            // 슈퍼 어드민 체크 로직
+            if (id === "123.com" && code === "FLOVV") {
+                localStorage.setItem("userRole", "super_admin");
+                alert("슈퍼 어드민 환영합니다.");
+                location.href = "main.html"; // 메인 페이지로 이동
+            } else if (code === "FLOVV") {
+                localStorage.setItem("userRole", "staff");
+                alert("스태프 계정으로 로그인되었습니다.");
+                location.href = "main.html";
+            } else {
+                alert("아이디 또는 코드가 틀렸습니다.");
+            }
+        }
+    </script>
+</body>
+</html>
